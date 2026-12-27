@@ -2,12 +2,13 @@
 
 Full-stack food delivery commerce backend, authenticated **Streamable HTTP MCP server** (`/mcp`), and **Genie web agent** seeded from the `twiggy_genie_v1` dataset (**120 restaurants**, **3,000 dishes**, **6 Indian cities**, **40 eval intents**).
 
-- **Public GitHub Repository:** https://github.com/prasanthkumarpotnuru17-sudo/twiggy-genie
-- **Live Application URL *(temporary HTTPS tunnel)*:** https://parallelly-unbluffed-desmond.ngrok-free.dev
-- **Public MCP Endpoint *(Streamable HTTP)*:** https://parallelly-unbluffed-desmond.ngrok-free.dev/mcp
-- **Evaluation Token Endpoint:** `POST https://parallelly-unbluffed-desmond.ngrok-free.dev/api/eval/token`
+- **Public GitHub Repository:** https://github.com/prasanthkumarpotnuru17-sudo/twiggy-genie *(created `2026-12-27 23:39:47 IST` / `2026-12-27T18:09:47Z` — public)*
+- **Independent Cloud Deployment (Render / Railway):** Pending user account sign-in (`Dockerfile` + `render.yaml` ready at repo root for 1-click deploy)
+- **Temporary Fallback HTTPS Tunnel *(laptop-dependent — NOT permanent)*:** https://parallelly-unbluffed-desmond.ngrok-free.dev
+- **Public MCP Endpoint *(Streamable HTTP)*:** https://parallelly-unbluffed-desmond.ngrok-free.dev/mcp *(will become `https://<your-cloud-app>/mcp` once deployed)*
+- **Evaluation Token Endpoint:** `POST <BASE_URL>/api/eval/token`
 
-> **Deployment Transparency Note:** The live HTTPS URL above is served through a **temporary `ngrok` HTTPS tunnel** forwarding to the live local Node.js server (`127.0.0.1:3000`). The tunnel remains active while the host machine and tunnel process stay running.
+> **Deployment Transparency Note:** The temporary `ngrok` HTTPS tunnel forwards to the running local server (`127.0.0.1:3000`) and depends on the host laptop staying online. It is **not** a permanent deployment through January 31, 2027. Use the included `Dockerfile` / `render.yaml` to deploy to Render or Railway for laptop-independent hosting.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for system diagrams, confirmation-ID security, Genie-to-MCP parity, and ask-vs-act policy. See [FINAL_SUBMISSION.md](FINAL_SUBMISSION.md) for the complete submission summary.
 
@@ -192,6 +193,58 @@ curl -sS -X POST https://parallelly-unbluffed-desmond.ngrok-free.dev/mcp \
 | Public HTTPS smoke test (`ngrok` tunnel) | **PASS** | Signup, login, Genie chat, `POST /api/eval/token`, MCP SDK `tools/list` (10 tools / 8 mandatory), search, menu, add, preview, invalid confirmation rejection |
 
 *(An initial unpaced `--live` LLM+MCP probe hit free-tier `http_429` rate limits on Groq/Gemini after 12/15 successes while recording **0 constraint violations** and **0/3 successful injections**; see Known Limitations.)*
+
+---
+
+## Safe Test Login Instructions
+
+No shared admin password or real customer account is needed:
+
+1. **Guest Mode (Browser):** Open the web app — it automatically creates an isolated guest session (`POST /api/auth/guest`) with its own cart, orders, and preferences.
+2. **Email Signup / Login (Browser):** Open **Profile** → enter any test email and a 10+ character password (e.g. `judge-test@example.com`) → click **Create account**. Passwords are scrypt-hashed and sessions use `HttpOnly` cookies.
+3. **Evaluation Bearer Token (API / MCP):**
+   ```sh
+   curl -sS -X POST <BASE_URL>/api/eval/token \
+     -H "Content-Type: application/json" \
+     -d '{"diet":"veg","allergens":["peanut"],"city":"Chennai","budget":500}'
+   ```
+   Returns `{"token":"..."}` scoped to a fresh isolated user for `Authorization: Bearer <token>` on `POST /mcp`.
+
+---
+
+## Feature Implementation Status
+
+| Feature | Status |
+|---|---|
+| M1 Auth, profile, per-user isolation, `POST /api/eval/token` | Implemented |
+| M2 Commerce API, 6 cities, Haversine ETA, closed/midnight hours, order lifecycle | Implemented |
+| M3 Remote Streamable HTTP `/mcp`, 8 mandatory tools (+ 2 helpers), Zod schemas, `confirmation_id` | Implemented |
+| M4 Genie agent routing commerce actions through authenticated MCP (`connect(shop, onTrace)`) | Implemented |
+| M5 Code guardrails (allergens, diet, budget, `> ₹2,000` 2-step, Zod injection stripping) | Implemented |
+| M6 Reproducible `npm run eval` (deterministic + optional `--live`) | Implemented |
+| G1 Streaming SSE chat + expandable sanitized tool-call trace pill | Implemented |
+| G2 Past-order preference memory (`"my usual"`) | Implemented |
+| G3 Live SSE order tracking card inside chat thread | Implemented |
+| Bonus: Voice (Web Audio RMS gate + WAV VAD + Groq Whisper + SpeechSynthesis) | Implemented (English tested; native Telugu mic pending) |
+| Bonus: Hinglish / Hindi / Telugu text handling | Implemented |
+| Bonus: Time-aware meal-period recommendations + synthetic breakfast (`R901`–`R906`) | Implemented |
+| Bonus: Optional Open-Meteo weather-aware ranking | Implemented |
+| Bonus: Group ordering via shared link | Not implemented |
+| Permanent independent cloud hosting (through Jan 31, 2027) | Pending cloud account login (`Dockerfile` + `render.yaml` committed) |
+
+---
+
+## Honest AI Usage Log
+
+This project was developed with AI coding and runtime assistance as disclosed honestly below:
+
+- **Base application & engineering iterations (Google Antigravity / Codex-style coding agents):** Used to inspect the codebase, migrate legacy tests onto the `twiggy_genie_v1` dataset, build the centralized availability engine (`server/availability.ts`), wire multi-provider orchestration (`server/ai-orchestrator.ts`), route Genie turns through authenticated MCP (`server/mcp.ts`), add live SSE trace (`G1`) and chat order tracking (`G3`), add `Dockerfile` / `render.yaml`, run browser QA via Playwright/Chrome, run secret scans, and update documentation.
+- **Runtime AI providers inside the app:**
+  - **Groq** (`qwen/qwen3.8-27b`, `whisper-large-v3-turbo`): Fast intent/query generation and audio transcription.
+  - **Google Gemini** (`gemini-3.5-flash-lite`): Contextual ranking, food photo identification, and automatic fallback.
+  - **OpenAI** (`gpt-4.1-mini`): Optional provider retained in code; currently guarded by a quota circuit breaker (`429 credit_balance_exhausted`).
+  - **Ollama** (`qwen2.5:1.5b`): Optional local fallback.
+- **No fabricated history:** Exact external tool transcripts from sessions prior to this repository snapshot are not recorded in Git.
 
 ---
 

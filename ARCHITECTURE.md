@@ -104,7 +104,26 @@ A prompt can be bypassed by prompt injection or model hallucination. By requirin
 - **Auth & cookies:** `HttpOnly`, `SameSite=Lax`, `Secure` on HTTPS / `COOKIE_SECURE=true`, per-endpoint rate limits, strict CSP headers, and Origin validation.
 - **Graceful shutdown:** `SIGINT`/`SIGTERM` handlers cleanly close HTTP listeners and SQLite handles (`server/index.ts`).
 
-## 8. Evaluation Failure & Fix Example (for Walkthrough)
+## 8. SQLite Data Model (`drizzle/*.sql`)
+
+| Table | Purpose |
+|---|---|
+| `users` | `id`, `email`, scrypt password hash, `profile` JSON (`city`, `address`, `diet`, `allergens`, `budget`), `profile_version`, `session_allergens`, `safety_hold`, `cart` JSON, `revision`, `confirmation` JSON (hashed single-use token + snapshot + expiry + `second` flag), `conversation` JSON |
+| `sessions` | SHA-256 token `digest`, `owner` (`user_id`), expiry timestamp |
+| `orders` | `id`, `owner` (`user_id`), `created`, immutable cart `snapshot` JSON, `cancelled` flag (lifecycle stage derived deterministically via `simulate()`) |
+| `cart_receipts` | Per-user `Idempotency-Key` deduplication for cart mutations |
+| `chat_requests` | Per-user `Idempotency-Key` deduplication for chat turns |
+| `rate_limits` | Sliding-window request counters per IP / user |
+
+## 9. Engineering Trade-offs & Current Limitations
+
+- **SQLite (`node:sqlite`) vs. managed Postgres:** Keeps local/single-container deployment zero-dependency and fast with WAL mode and atomic compare-and-swap batches, but on ephemeral free cloud tiers a container restart resets data unless backed by a persistent disk volume or migrated to Postgres.
+- **`InMemoryTransport` MCP for Genie vs. HTTP loopback:** Uses the exact same `McpServer`, Zod schemas, `Shop`, and error codes as remote `POST /mcp` without redundant localhost TCP/TLS serialization overhead.
+- **Deterministic fast-path + local ML/DL before cloud LLMs:** Delivers sub-60ms p50 latency, `$0` cost on standard menu/cart queries, and immunity to free-tier LLM `429` outages while preserving Groq/Gemini for open-ended reasoning, photo ID, and transcription.
+- **Zod projection stripping `description`:** Eliminates prompt-injection payloads from `restaurants.json` (`R023`, `R058`, `R118`) at the data boundary at the trade-off of hiding marketing blurbs from the LLM.
+- **Current limitations:** Laptop-independent hosting requires deploying this repo via `Dockerfile` / `render.yaml` on Render or Railway (pending account sign-in); OpenAI quota is exhausted (circuit breaker active); free-tier Groq/Gemini RPM limits can return `429` under bursts; native Telugu physical microphone testing and group ordering remain unimplemented.
+
+## 10. Evaluation Failure & Fix Example (for Walkthrough)
 
 - **Found during `--live` LLM+MCP evaluation:** On official intent `#4` (`"something nice"`), the live LLM eagerly called `add_to_cart` instead of asking a clarifying question.
 - **Fixed:** Strengthened the ask-vs-act policy in the live tool-calling system prompt (`scripts/eval.mjs`) and enforced strict confirmation-first semantics (`place_order` always requires explicit user approval of `preview_order`), while deterministic mode continues to return `40/40` with `0` violations.
