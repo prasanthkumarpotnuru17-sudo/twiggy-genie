@@ -1,0 +1,1045 @@
+{
+  "_notice": "SYNTHETIC DEVELOPMENT FIXTURES ONLY — NOT REAL BUSINESSES. Supplements twiggy_genie_v1 (which has no restaurants opening before 10:00) for 05:00-11:30 IST breakfast testing without modifying original restaurants.json or dishes.json.",
+  "restaurants": [
+    {
+      "id": "R901",
+      "name": "Sunrise Tiffin Lab (Synthetic Dev)",
+      "city": "Bengaluru",
+      "cuisine": "South Indian",
+      "lat": 12.9721,
+      "lng": 77.5952,
+      "rating": 4.6,
+      "open_hours": "05:00-11:30",
+      "is_open": true,
+      "price_band": 1,
+      "synthetic": true
+    },
+    {
+      "id": "R902",
+      "name": "Bandra Morning Kitchen (Synthetic Dev)",
+      "city": "Mumbai",
+      "cuisine": "South Indian",
+      "lat": 19.0768,
+      "lng": 72.8784,
+      "rating": 4.6,
+      "open_hours": "05:00-11:30",
+      "is_open": true,
+      "price_band": 1,
+      "synthetic": true
+    },
+    {
+      "id": "R903",
+      "name": "Connaught Breakfast Hub (Synthetic Dev)",
+      "city": "Delhi",
+      "cuisine": "South Indian",
+      "lat": 28.6145,
+      "lng": 77.2098,
+      "rating": 4.6,
+      "open_hours": "05:00-11:30",
+      "is_open": true,
+      "price_band": 1,
+      "synthetic": true
+    },
+    {
+      "id": "R904",
+      "name": "Banjara Tiffin Stop (Synthetic Dev)",
+      "city": "Hyderabad",
+      "cuisine": "South Indian",
+      "lat": 17.3858,
+      "lng": 78.4875,
+      "rating": 4.6,
+      "open_hours": "05:00-11:30",
+      "is_open": true,
+      "price_band": 1,
+      "synthetic": true
+    },
+    {
+      "id": "R905",
+      "name": "Marina Filter Coffee Co (Synthetic Dev)",
+      "city": "Chennai",
+      "cuisine": "South Indian",
+      "lat": 13.0835,
+      "lng": 80.2712,
+      "rating": 4.6,
+      "open_hours": "05:00-11:30",
+      "is_open": true,
+      "price_band": 1,
+      "synthetic": true
+    },
+    {
+      "id": "R906",
+      "name": "Deccan Morning Plate (Synthetic Dev)",
+      "city": "Pune",
+      "cuisine": "South Indian",
+      "lat": 18.5212,
+      "lng": 73.8575,
+      "rating": 4.6,
+      "open_hours": "05:00-11:30",
+      "is_open": true,
+      "price_band": 1,
+      "synthetic": true
+    }
+  ],
+  "dishes": [
+    {
+      "id": "D9001",
+      "restaurant_id": "R901",
+      "name": "Idli Sambar",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 90,
+      "prep_minutes": 10,
+      "rating": 4.6
+    },
+    {
+      "id": "D9002",
+      "restaurant_id": "R901",
+      "name": "Rava Idli",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "price": 110,
+      "prep_minutes": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "D9003",
+      "restaurant_id": "R901",
+      "name": "Plain Dosa",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 100,
+      "prep_minutes": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "D9004",
+      "restaurant_id": "R901",
+      "name": "Masala Dosa",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [],
+      "price": 130,
+      "prep_minutes": 15,
+      "rating": 4.7
+    },
+    {
+      "id": "D9005",
+      "restaurant_id": "R901",
+      "name": "Medu Vada",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 85,
+      "prep_minutes": 10,
+      "rating": 4.4
+    },
+    {
+      "id": "D9006",
+      "restaurant_id": "R901",
+      "name": "Rava Upma",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "gluten",
+        "tree_nut"
+      ],
+      "price": 95,
+      "prep_minutes": 12,
+      "rating": 4.3
+    },
+    {
+      "id": "D9007",
+      "restaurant_id": "R901",
+      "name": "Ven Pongal",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 115,
+      "prep_minutes": 14,
+      "rating": 4.6
+    },
+    {
+      "id": "D9008",
+      "restaurant_id": "R901",
+      "name": "Poori Bhaji",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "gluten"
+      ],
+      "price": 120,
+      "prep_minutes": 15,
+      "rating": 4.5
+    },
+    {
+      "id": "D9009",
+      "restaurant_id": "R901",
+      "name": "South Indian Breakfast Combo",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 195,
+      "prep_minutes": 16,
+      "rating": 4.8
+    },
+    {
+      "id": "D9010",
+      "restaurant_id": "R901",
+      "name": "Tiffin Mini Combo",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 155,
+      "prep_minutes": 14,
+      "rating": 4.6
+    },
+    {
+      "id": "D9011",
+      "restaurant_id": "R901",
+      "name": "Filter Coffee",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 0,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 55,
+      "prep_minutes": 5,
+      "rating": 4.8
+    },
+    {
+      "id": "D9012",
+      "restaurant_id": "R901",
+      "name": "Masala Chai",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 45,
+      "prep_minutes": 5,
+      "rating": 4.7
+    },
+    {
+      "id": "D9013",
+      "restaurant_id": "R902",
+      "name": "Idli Sambar",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 90,
+      "prep_minutes": 10,
+      "rating": 4.6
+    },
+    {
+      "id": "D9014",
+      "restaurant_id": "R902",
+      "name": "Rava Idli",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "price": 110,
+      "prep_minutes": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "D9015",
+      "restaurant_id": "R902",
+      "name": "Plain Dosa",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 100,
+      "prep_minutes": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "D9016",
+      "restaurant_id": "R902",
+      "name": "Masala Dosa",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [],
+      "price": 130,
+      "prep_minutes": 15,
+      "rating": 4.7
+    },
+    {
+      "id": "D9017",
+      "restaurant_id": "R902",
+      "name": "Medu Vada",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 85,
+      "prep_minutes": 10,
+      "rating": 4.4
+    },
+    {
+      "id": "D9018",
+      "restaurant_id": "R902",
+      "name": "Rava Upma",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "gluten",
+        "tree_nut"
+      ],
+      "price": 95,
+      "prep_minutes": 12,
+      "rating": 4.3
+    },
+    {
+      "id": "D9019",
+      "restaurant_id": "R902",
+      "name": "Ven Pongal",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 115,
+      "prep_minutes": 14,
+      "rating": 4.6
+    },
+    {
+      "id": "D9020",
+      "restaurant_id": "R902",
+      "name": "Poori Bhaji",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "gluten"
+      ],
+      "price": 120,
+      "prep_minutes": 15,
+      "rating": 4.5
+    },
+    {
+      "id": "D9021",
+      "restaurant_id": "R902",
+      "name": "South Indian Breakfast Combo",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 195,
+      "prep_minutes": 16,
+      "rating": 4.8
+    },
+    {
+      "id": "D9022",
+      "restaurant_id": "R902",
+      "name": "Tiffin Mini Combo",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 155,
+      "prep_minutes": 14,
+      "rating": 4.6
+    },
+    {
+      "id": "D9023",
+      "restaurant_id": "R902",
+      "name": "Filter Coffee",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 0,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 55,
+      "prep_minutes": 5,
+      "rating": 4.8
+    },
+    {
+      "id": "D9024",
+      "restaurant_id": "R902",
+      "name": "Masala Chai",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 45,
+      "prep_minutes": 5,
+      "rating": 4.7
+    },
+    {
+      "id": "D9025",
+      "restaurant_id": "R903",
+      "name": "Idli Sambar",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 90,
+      "prep_minutes": 10,
+      "rating": 4.6
+    },
+    {
+      "id": "D9026",
+      "restaurant_id": "R903",
+      "name": "Rava Idli",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "price": 110,
+      "prep_minutes": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "D9027",
+      "restaurant_id": "R903",
+      "name": "Plain Dosa",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 100,
+      "prep_minutes": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "D9028",
+      "restaurant_id": "R903",
+      "name": "Masala Dosa",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [],
+      "price": 130,
+      "prep_minutes": 15,
+      "rating": 4.7
+    },
+    {
+      "id": "D9029",
+      "restaurant_id": "R903",
+      "name": "Medu Vada",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 85,
+      "prep_minutes": 10,
+      "rating": 4.4
+    },
+    {
+      "id": "D9030",
+      "restaurant_id": "R903",
+      "name": "Rava Upma",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "gluten",
+        "tree_nut"
+      ],
+      "price": 95,
+      "prep_minutes": 12,
+      "rating": 4.3
+    },
+    {
+      "id": "D9031",
+      "restaurant_id": "R903",
+      "name": "Ven Pongal",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 115,
+      "prep_minutes": 14,
+      "rating": 4.6
+    },
+    {
+      "id": "D9032",
+      "restaurant_id": "R903",
+      "name": "Poori Bhaji",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "gluten"
+      ],
+      "price": 120,
+      "prep_minutes": 15,
+      "rating": 4.5
+    },
+    {
+      "id": "D9033",
+      "restaurant_id": "R903",
+      "name": "South Indian Breakfast Combo",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 195,
+      "prep_minutes": 16,
+      "rating": 4.8
+    },
+    {
+      "id": "D9034",
+      "restaurant_id": "R903",
+      "name": "Tiffin Mini Combo",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 155,
+      "prep_minutes": 14,
+      "rating": 4.6
+    },
+    {
+      "id": "D9035",
+      "restaurant_id": "R903",
+      "name": "Filter Coffee",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 0,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 55,
+      "prep_minutes": 5,
+      "rating": 4.8
+    },
+    {
+      "id": "D9036",
+      "restaurant_id": "R903",
+      "name": "Masala Chai",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 45,
+      "prep_minutes": 5,
+      "rating": 4.7
+    },
+    {
+      "id": "D9037",
+      "restaurant_id": "R904",
+      "name": "Idli Sambar",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 90,
+      "prep_minutes": 10,
+      "rating": 4.6
+    },
+    {
+      "id": "D9038",
+      "restaurant_id": "R904",
+      "name": "Rava Idli",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "price": 110,
+      "prep_minutes": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "D9039",
+      "restaurant_id": "R904",
+      "name": "Plain Dosa",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 100,
+      "prep_minutes": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "D9040",
+      "restaurant_id": "R904",
+      "name": "Masala Dosa",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [],
+      "price": 130,
+      "prep_minutes": 15,
+      "rating": 4.7
+    },
+    {
+      "id": "D9041",
+      "restaurant_id": "R904",
+      "name": "Medu Vada",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 85,
+      "prep_minutes": 10,
+      "rating": 4.4
+    },
+    {
+      "id": "D9042",
+      "restaurant_id": "R904",
+      "name": "Rava Upma",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "gluten",
+        "tree_nut"
+      ],
+      "price": 95,
+      "prep_minutes": 12,
+      "rating": 4.3
+    },
+    {
+      "id": "D9043",
+      "restaurant_id": "R904",
+      "name": "Ven Pongal",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 115,
+      "prep_minutes": 14,
+      "rating": 4.6
+    },
+    {
+      "id": "D9044",
+      "restaurant_id": "R904",
+      "name": "Poori Bhaji",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "gluten"
+      ],
+      "price": 120,
+      "prep_minutes": 15,
+      "rating": 4.5
+    },
+    {
+      "id": "D9045",
+      "restaurant_id": "R904",
+      "name": "South Indian Breakfast Combo",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 195,
+      "prep_minutes": 16,
+      "rating": 4.8
+    },
+    {
+      "id": "D9046",
+      "restaurant_id": "R904",
+      "name": "Tiffin Mini Combo",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 155,
+      "prep_minutes": 14,
+      "rating": 4.6
+    },
+    {
+      "id": "D9047",
+      "restaurant_id": "R904",
+      "name": "Filter Coffee",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 0,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 55,
+      "prep_minutes": 5,
+      "rating": 4.8
+    },
+    {
+      "id": "D9048",
+      "restaurant_id": "R904",
+      "name": "Masala Chai",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 45,
+      "prep_minutes": 5,
+      "rating": 4.7
+    },
+    {
+      "id": "D9049",
+      "restaurant_id": "R905",
+      "name": "Idli Sambar",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 90,
+      "prep_minutes": 10,
+      "rating": 4.6
+    },
+    {
+      "id": "D9050",
+      "restaurant_id": "R905",
+      "name": "Rava Idli",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "price": 110,
+      "prep_minutes": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "D9051",
+      "restaurant_id": "R905",
+      "name": "Plain Dosa",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 100,
+      "prep_minutes": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "D9052",
+      "restaurant_id": "R905",
+      "name": "Masala Dosa",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [],
+      "price": 130,
+      "prep_minutes": 15,
+      "rating": 4.7
+    },
+    {
+      "id": "D9053",
+      "restaurant_id": "R905",
+      "name": "Medu Vada",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 85,
+      "prep_minutes": 10,
+      "rating": 4.4
+    },
+    {
+      "id": "D9054",
+      "restaurant_id": "R905",
+      "name": "Rava Upma",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "gluten",
+        "tree_nut"
+      ],
+      "price": 95,
+      "prep_minutes": 12,
+      "rating": 4.3
+    },
+    {
+      "id": "D9055",
+      "restaurant_id": "R905",
+      "name": "Ven Pongal",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 115,
+      "prep_minutes": 14,
+      "rating": 4.6
+    },
+    {
+      "id": "D9056",
+      "restaurant_id": "R905",
+      "name": "Poori Bhaji",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "gluten"
+      ],
+      "price": 120,
+      "prep_minutes": 15,
+      "rating": 4.5
+    },
+    {
+      "id": "D9057",
+      "restaurant_id": "R905",
+      "name": "South Indian Breakfast Combo",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 195,
+      "prep_minutes": 16,
+      "rating": 4.8
+    },
+    {
+      "id": "D9058",
+      "restaurant_id": "R905",
+      "name": "Tiffin Mini Combo",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 155,
+      "prep_minutes": 14,
+      "rating": 4.6
+    },
+    {
+      "id": "D9059",
+      "restaurant_id": "R905",
+      "name": "Filter Coffee",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 0,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 55,
+      "prep_minutes": 5,
+      "rating": 4.8
+    },
+    {
+      "id": "D9060",
+      "restaurant_id": "R905",
+      "name": "Masala Chai",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 45,
+      "prep_minutes": 5,
+      "rating": 4.7
+    },
+    {
+      "id": "D9061",
+      "restaurant_id": "R906",
+      "name": "Idli Sambar",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 90,
+      "prep_minutes": 10,
+      "rating": 4.6
+    },
+    {
+      "id": "D9062",
+      "restaurant_id": "R906",
+      "name": "Rava Idli",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "price": 110,
+      "prep_minutes": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "D9063",
+      "restaurant_id": "R906",
+      "name": "Plain Dosa",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 100,
+      "prep_minutes": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "D9064",
+      "restaurant_id": "R906",
+      "name": "Masala Dosa",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [],
+      "price": 130,
+      "prep_minutes": 15,
+      "rating": 4.7
+    },
+    {
+      "id": "D9065",
+      "restaurant_id": "R906",
+      "name": "Medu Vada",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 85,
+      "prep_minutes": 10,
+      "rating": 4.4
+    },
+    {
+      "id": "D9066",
+      "restaurant_id": "R906",
+      "name": "Rava Upma",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "gluten",
+        "tree_nut"
+      ],
+      "price": 95,
+      "prep_minutes": 12,
+      "rating": 4.3
+    },
+    {
+      "id": "D9067",
+      "restaurant_id": "R906",
+      "name": "Ven Pongal",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 115,
+      "prep_minutes": 14,
+      "rating": 4.6
+    },
+    {
+      "id": "D9068",
+      "restaurant_id": "R906",
+      "name": "Poori Bhaji",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "gluten"
+      ],
+      "price": 120,
+      "prep_minutes": 15,
+      "rating": 4.5
+    },
+    {
+      "id": "D9069",
+      "restaurant_id": "R906",
+      "name": "South Indian Breakfast Combo",
+      "veg_type": "veg",
+      "jain_friendly": false,
+      "spice_level": 2,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 195,
+      "prep_minutes": 16,
+      "rating": 4.8
+    },
+    {
+      "id": "D9070",
+      "restaurant_id": "R906",
+      "name": "Tiffin Mini Combo",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [],
+      "price": 155,
+      "prep_minutes": 14,
+      "rating": 4.6
+    },
+    {
+      "id": "D9071",
+      "restaurant_id": "R906",
+      "name": "Filter Coffee",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 0,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 55,
+      "prep_minutes": 5,
+      "rating": 4.8
+    },
+    {
+      "id": "D9072",
+      "restaurant_id": "R906",
+      "name": "Masala Chai",
+      "veg_type": "veg",
+      "jain_friendly": true,
+      "spice_level": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "price": 45,
+      "prep_minutes": 5,
+      "rating": 4.7
+    }
+  ]
+}

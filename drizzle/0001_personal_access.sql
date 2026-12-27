@@ -1,0 +1,5 @@
+CREATE TABLE personal_access (
+ owner TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+ digest TEXT NOT NULL UNIQUE,
+ expires INTEGER NOT NULL
+) STRICT;

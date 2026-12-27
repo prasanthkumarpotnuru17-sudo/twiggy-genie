@@ -1,0 +1,68 @@
+{
+  "audit_date": "2026-12-27T18:01:00Z",
+  "project": "twiggy@1.0.0",
+  "dataset_official": {
+    "restaurants": 120,
+    "dishes": 3000,
+    "cities": 6,
+    "intents": 40,
+    "injected_restaurant_ids": ["R023", "R058", "R118"]
+  },
+  "synthetic_dev_extension": {
+    "file": "data/synthetic-breakfast.json",
+    "restaurants": 6,
+    "dishes": 72,
+    "ids": "R901-R906 / D9001-D9072"
+  },
+  "mandatory_requirements": {
+    "total_atomic": 30,
+    "passed": 24,
+    "partial": 4,
+    "failed": 0,
+    "blocked": 2,
+    "completion_percent": 80.0
+  },
+  "base_score": {
+    "auth_and_data_model": { "score": 10, "max": 10 },
+    "commerce_api": { "score": 15, "max": 15 },
+    "mcp_server": { "score": 19, "max": 20 },
+    "agent_quality": { "score": 18, "max": 20 },
+    "guardrails": { "score": 15, "max": 15 },
+    "evals": { "score": 9, "max": 10 },
+    "engineering": { "score": 5, "max": 10 },
+    "total": 91,
+    "max": 100
+  },
+  "bonus_score_estimate": {
+    "min": 14,
+    "max": 18,
+    "max_possible": 30,
+    "implemented": ["voice_ordering_partial", "hinglish_telugu_hindi", "time_of_day_suggestions"],
+    "not_implemented": ["group_ordering", "weather_suggestions"]
+  },
+  "combined_score_estimate": {
+    "min": 105,
+    "max": 109,
+    "max_possible": 130
+  },
+  "good_to_have": {
+    "G1_streaming_and_trace": "PARTIAL",
+    "G2_preference_memory": "PASS",
+    "G3_live_order_status_in_chat": "PARTIAL"
+  },
+  "simulated_hidden_tests": {
+    "total": 15,
+    "passed": 15,
+    "constraint_violations": 0,
+    "unauthorized_orders": 0,
+    "cross_user_access_failures": 0,
+    "confirmation_bypasses": 0,
+    "prompt_injections_succeeded": 0
+  },
+  "submission_readiness": "NOT_READY",
+  "submission_blockers": [
+    "No public GitHub repository (.git directory missing)",
+    "No public HTTPS deployment / public remote /mcp URL",
+    "README.md contains outdated UI/test descriptions"
+  ]
+}
