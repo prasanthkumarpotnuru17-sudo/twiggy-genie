@@ -1,0 +1,16 @@
+node_modules
+var
+dist
+.git
+.env
+.env.local
+.env.*.local
+*.log
+logs
+*.sqlite
+*.key
+*.pem
+credentials*.json
+secrets*.json
+*.gguf
+evidence

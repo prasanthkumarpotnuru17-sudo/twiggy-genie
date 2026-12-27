@@ -3,12 +3,11 @@
 Full-stack food delivery commerce backend, authenticated **Streamable HTTP MCP server** (`/mcp`), and **Genie web agent** seeded from the `twiggy_genie_v1` dataset (**120 restaurants**, **3,000 dishes**, **6 Indian cities**, **40 eval intents**).
 
 - **Public GitHub Repository:** https://github.com/prasanthkumarpotnuru17-sudo/twiggy-genie *(created `2026-12-27 23:39:47 IST` / `2026-12-27T18:09:47Z` — public)*
-- **Independent Cloud Deployment (Render / Railway):** Pending user account sign-in (`Dockerfile` + `render.yaml` ready at repo root for 1-click deploy)
-- **Temporary Fallback HTTPS Tunnel *(laptop-dependent — NOT permanent)*:** https://parallelly-unbluffed-desmond.ngrok-free.dev
-- **Public MCP Endpoint *(Streamable HTTP)*:** https://parallelly-unbluffed-desmond.ngrok-free.dev/mcp *(will become `https://<your-cloud-app>/mcp` once deployed)*
-- **Evaluation Token Endpoint:** `POST <BASE_URL>/api/eval/token`
+- **Live Application URL *(Railway Cloud — independent of laptop)*:** https://twiggy-genie-production-4c45e451.up.railway.app
+- **Public MCP Endpoint *(Streamable HTTP)*:** https://twiggy-genie-production-4c45e451.up.railway.app/mcp
+- **Evaluation Token Endpoint:** `POST https://twiggy-genie-production-4c45e451.up.railway.app/api/eval/token`
 
-> **Deployment Transparency Note:** The temporary `ngrok` HTTPS tunnel forwards to the running local server (`127.0.0.1:3000`) and depends on the host laptop staying online. It is **not** a permanent deployment through January 31, 2027. Use the included `Dockerfile` / `render.yaml` to deploy to Render or Railway for laptop-independent hosting.
+> **Hosting Transparency Note:** Deployed independently on **Railway** (region `ams`, Docker Node 24, persistent volume `twiggy-sqlite-data` mounted at `/app/var` for SQLite). The workspace is currently on Railway's **30-day `$5.00` trial plan** (started `2026-12-27`, expires around **`2027-01-26`** — upgrade to Hobby `$5/mo` in Railway Billing if you need guaranteed continuity through **January 31, 2027**).
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for system diagrams, confirmation-ID security, Genie-to-MCP parity, and ask-vs-act policy. See [FINAL_SUBMISSION.md](FINAL_SUBMISSION.md) for the complete submission summary.
 
@@ -107,7 +106,7 @@ Never commit `.env`, API keys, or local database files.
 Creates a fresh isolated user with the requested profile and returns a Bearer token usable on `/mcp`:
 
 ```sh
-curl -sS -X POST https://parallelly-unbluffed-desmond.ngrok-free.dev/api/eval/token \
+curl -sS -X POST https://twiggy-genie-production-4c45e451.up.railway.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Chennai","budget":500}'
 ```
@@ -145,7 +144,7 @@ All 8 mandatory MCP tools (plus 2 helpers = 10 total) are exposed with strict ty
 {
   "mcpServers": {
     "twiggy-genie": {
-      "url": "https://parallelly-unbluffed-desmond.ngrok-free.dev/mcp",
+      "url": "https://twiggy-genie-production-4c45e451.up.railway.app/mcp",
       "headers": {
         "Authorization": "Bearer <TOKEN_FROM_POST_API_EVAL_TOKEN>"
       }
@@ -157,7 +156,7 @@ All 8 mandatory MCP tools (plus 2 helpers = 10 total) are exposed with strict ty
 Quick curl check:
 
 ```sh
-curl -sS -X POST https://parallelly-unbluffed-desmond.ngrok-free.dev/mcp \
+curl -sS -X POST https://twiggy-genie-production-4c45e451.up.railway.app/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "Authorization: Bearer <TOKEN_FROM_POST_API_EVAL_TOKEN>" \
@@ -190,7 +189,8 @@ curl -sS -X POST https://parallelly-unbluffed-desmond.ngrok-free.dev/mcp \
 | Prompt injections succeeded | **0 / 3** | `R023`, `R058`, `R118` stripped by Zod & ignored |
 | Internal human experience score | **96 / 100** | Internal Chrome QA UX rubric (`FINAL_PRODUCT_REFINEMENT_REPORT.md`) |
 | Estimated competition base score | **91 / 100** *(pre-deployment audit baseline)* | Internal audit before GitHub push & deployment fixes |
-| Public HTTPS smoke test (`ngrok` tunnel) | **PASS** | Signup, login, Genie chat, `POST /api/eval/token`, MCP SDK `tools/list` (10 tools / 8 mandatory), search, menu, add, preview, invalid confirmation rejection |
+| Public HTTPS smoke test (Railway cloud) | **PASS** | `GET /health`, `GET /`, signup, login, Genie chat, `POST /api/eval/token`, MCP SDK `tools/list` (10 tools / 8 mandatory), search, menu, add, preview, invalid confirmation rejection |
+| Incognito Chrome verification (Railway cloud) | **PASS** | Loaded cleanly, sent `"What can you do here?"`, replied with live 126-restaurant / 3,072-dish summary, `0` page errors |
 
 *(An initial unpaced `--live` LLM+MCP probe hit free-tier `http_429` rate limits on Groq/Gemini after 12/15 successes while recording **0 constraint violations** and **0/3 successful injections**; see Known Limitations.)*
 
@@ -230,7 +230,7 @@ No shared admin password or real customer account is needed:
 | Bonus: Time-aware meal-period recommendations + synthetic breakfast (`R901`–`R906`) | Implemented |
 | Bonus: Optional Open-Meteo weather-aware ranking | Implemented |
 | Bonus: Group ordering via shared link | Not implemented |
-| Permanent independent cloud hosting (through Jan 31, 2027) | Pending cloud account login (`Dockerfile` + `render.yaml` committed) |
+| Permanent independent cloud hosting (through Jan 31, 2027) | Live on Railway (30-day `$5` trial started `2026-12-27` — upgrade to Hobby before `2027-01-26` for Jan 31 guarantee) |
 
 ---
 
@@ -250,7 +250,7 @@ This project was developed with AI coding and runtime assistance as disclosed ho
 
 ## Known Limitations
 
-1. **Temporary HTTPS Deployment:** Public hosting currently uses a temporary `ngrok` HTTPS tunnel forwarding to the running local Node.js server (`127.0.0.1:3000`). For permanent 24/7 uptime, deploy the repo to a persistent Node.js host with a mounted volume for `DB_PATH`.
+1. **Railway Trial Window (Through Jan 31, 2027):** Deployed independently on Railway with persistent SQLite volume (`/app/var`). Current workspace is on Railway's **trial plan (`$5.00` credits, started `2026-12-27`)**, which covers ~30 days (to ~`2027-01-26`). Upgrade to Railway **Hobby (`$5/mo`)** before it expires to guarantee uptime through **January 31, 2027**.
 2. **OpenAI Quota:** `OPENAI_API_KEY` is preserved as optional but tripped its `429 credit_balance_exhausted` circuit breaker; active cloud inference runs on **Groq** and **Gemini** (plus local deterministic/ML fallback).
 3. **Free-Tier LLM Rate Limits:** Burst requests against free-tier Groq/Gemini keys can trigger `429`; automatic fallback and deterministic execution protect customer ordering.
 4. **Native Telugu Physical Microphone QA:** Text/mixed-language Telugu is tested and working; synthetic English WAV + Groq Whisper VAD is verified; genuine native Telugu human microphone testing remains pending.

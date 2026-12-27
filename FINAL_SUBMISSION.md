@@ -3,12 +3,12 @@
 ## Submission Links
 
 - **Project Name:** Twiggy Genie
-- **Public GitHub Repository:** https://github.com/prasanthkumarpotnuru17-sudo/twiggy-genie
-- **Live Application URL *(temporary HTTPS tunnel)*:** https://parallelly-unbluffed-desmond.ngrok-free.dev
-- **Public MCP Endpoint *(Streamable HTTP)*:** https://parallelly-unbluffed-desmond.ngrok-free.dev/mcp
-- **Evaluation Token Endpoint:** `POST https://parallelly-unbluffed-desmond.ngrok-free.dev/api/eval/token`
+- **Public GitHub Repository:** https://github.com/prasanthkumarpotnuru17-sudo/twiggy-genie *(created `2026-12-27 23:39:47 IST` / `2026-12-27T18:09:47Z`)*
+- **Live Application URL *(Railway Cloud — independent of laptop)*:** https://twiggy-genie-production-4c45e451.up.railway.app
+- **Public MCP Endpoint *(Streamable HTTP)*:** https://twiggy-genie-production-4c45e451.up.railway.app/mcp
+- **Evaluation Token Endpoint:** `POST https://twiggy-genie-production-4c45e451.up.railway.app/api/eval/token`
 
-> **Transparency Note:** The live HTTPS URL is currently served via a temporary `ngrok` HTTPS tunnel to the running local Node.js server (`127.0.0.1:3000`). Keep the local server and tunnel running during judging.
+> **Hosting Availability Note:** Deployed independently on **Railway** (region `ams`, Docker Node 24, persistent volume `twiggy-sqlite-data` at `/app/var`). Workspace is currently on Railway's **30-day `$5.00` trial plan** (started `2026-12-27`, ~`2027-01-26`); upgrade to Hobby (`$5/mo`) in Railway Billing to guarantee availability through **January 31, 2027**.
 
 ---
 
@@ -55,7 +55,7 @@
 - **Simulated hidden tests:** `15 / 15` passed
 - **Internal Human Experience QA score:** `96 / 100`
 - **Pre-deployment estimated competition base score:** `91 / 100` *(before GitHub publication, M4 MCP parity, G1/G3 completion, and live HTTPS tunnel)*
-- **Live public HTTPS smoke test (`https://parallelly-unbluffed-desmond.ngrok-free.dev`):**
+- **Live public HTTPS smoke test (`https://twiggy-genie-production-4c45e451.up.railway.app`):**
   - `GET /health` → `200 { "ok": true }`
   - `GET /` → `200` (Twiggy Genie HTML)
   - `POST /api/auth/signup` + `POST /api/auth/login` → `200` (cookie issued)
@@ -71,7 +71,7 @@
 {
   "mcpServers": {
     "twiggy-genie": {
-      "url": "https://parallelly-unbluffed-desmond.ngrok-free.dev/mcp",
+      "url": "https://twiggy-genie-production-4c45e451.up.railway.app/mcp",
       "headers": {
         "Authorization": "Bearer <TOKEN_FROM_POST_API_EVAL_TOKEN>"
       }
@@ -83,7 +83,7 @@
 Obtain `<TOKEN_FROM_POST_API_EVAL_TOKEN>`:
 
 ```sh
-curl -sS -X POST https://parallelly-unbluffed-desmond.ngrok-free.dev/api/eval/token \
+curl -sS -X POST https://twiggy-genie-production-4c45e451.up.railway.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Chennai","budget":500}'
 ```
@@ -92,7 +92,7 @@ curl -sS -X POST https://parallelly-unbluffed-desmond.ngrok-free.dev/api/eval/to
 
 ## Known Limitations
 
-- Temporary `ngrok` HTTPS tunnel forwards to the running local server (not a permanent cloud VM).
+- Deployed on Railway's **trial plan** (`$5.00` credits, started `2026-12-27`); upgrade to Hobby (`$5/mo`) before `2027-01-26` to ensure uptime through **January 31, 2027**.
 - OpenAI API key is preserved as optional but hits `429 credit_balance_exhausted` (circuit breaker active); live cloud AI runs on Groq and Gemini.
 - Free-tier Groq/Gemini RPM limits can return `429` under bursts; deterministic fallback protects ordering.
 - Genuine native Telugu physical microphone QA and group ordering remain unimplemented/pending.
@@ -101,4 +101,4 @@ curl -sS -X POST https://parallelly-unbluffed-desmond.ngrok-free.dev/api/eval/to
 
 ## Final Submission Readiness
 
-**READY FOR EMERGENCY SUBMISSION** (public GitHub repo pushed, zero secrets committed, live HTTPS web app + `/mcp` + `/api/eval/token` verified end-to-end). Keep the local Node.js server (`127.0.0.1:3000`) and `ngrok` tunnel running until judging completes.
+**READY FOR SUBMISSION** (public GitHub repo created `2026-12-27` after Dec 21, zero secrets in repo or full Git history, independent Railway HTTPS app + `/mcp` + `/api/eval/token` + persistent SQLite volume verified live and in incognito Chrome). Upgrade the Railway trial plan before `2027-01-26` to guarantee availability through **January 31, 2027**.
